@@ -1,8 +1,8 @@
 name: 'Build'
 
 on:
-  - pull_request
-
+  workflow_dispatch:
+  pull_request:
 jobs:
     linux:
         strategy:
@@ -210,6 +210,12 @@ jobs:
             env:
                 USE_CCACHE: 1
                 CCACHE_COMPILERCHECK: "%compiler% -v"
+                          - name: Upload APK
+            uses: actions/upload-artifact@v4
+            with:
+              name: APK-${{ matrix.name }}
+              path: |
+                **/*.apk
           - name: Pack cache
             run: cd ~ && tar cJf ccache.tar.xz .cache/ccache
 
